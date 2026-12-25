@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>__TITLE__</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="افتح خيمتك وخل أهلك وأصحابك يحطون لك فوانيس وصحون فطور ودلال، داخلها رسايل تنفتح في رمضان والعيد.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1c0d2e">
+<meta property="og:title" content="__TITLE__">
+<meta property="og:description" content="حط هدية ورسالة في الخيمة، وتنفتح أول يوم.">
+<meta property="og:image" content="__ORIGIN__/og.jpg">
+<meta property="og:locale" content="ar_SA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 2 28h28z' fill='%23a31d2a'/%3E%3Cpath d='M16 3l-5 25h10z' fill='%23fff1d8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rakkas&family=Readex+Pro:wght@400;600&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<canvas id="scene" role="img" aria-label="خيمة سدو في البر وعليها هدايا رمضان"></canvas>
+<header>
+  <a id="brand" href="/">خيمتنا</a>
+  <nav id="occ" aria-label="المناسبة" hidden><button id="tR">رمضان</button><button id="tE">العيد</button></nav>
+  <button id="how">كيف؟</button>
+</header>
+<main>
+  <div id="top"><h1 id="head">خيمتنا</h1><p id="sub"></p></div>
+  <button id="zoom" hidden>قرّب</button>
+  <section id="home" class="panel" hidden>
+    <form id="fNew"><label for="tent-name">اسم صاحب الخيمة</label>
+      <div class="row"><input id="tent-name" maxlength="30" required placeholder="مثلًا: نورة، أو بيت أبو فهد"><button class="go" id="bNew">انصب خيمتك</button></div>
+      <p class="err" id="eNew" role="alert"></p></form>
+    <div id="mine" class="links"></div>
+  </section>
+  <section id="tent" class="panel" hidden>
+    <p id="count" role="status"></p><p id="next"></p>
+    <div class="row"><button class="go wide" id="add">حط هدية</button><button class="alt" id="share">أرسل الرابط</button></div>
+    <div class="links"><button id="all">كل الهدايا</button><button id="set">إعدادات الخيمة</button><button id="own">انصب خيمتك</button></div>
+  </section>
+  <section id="lost" class="panel" hidden><p id="lostMsg"></p><div class="row"><button class="go wide" id="retry">جرّب مرة ثانية</button></div></section>
+</main>
+
+<dialog id="dAdd" aria-labelledby="hAdd"><h2 id="hAdd">حط هدية</h2><form id="fAdd">
+  <fieldset id="kinds"><legend>وش تحط؟</legend></fieldset>
+  <fieldset id="colors"><legend>اللون</legend></fieldset>
+  <label>اسمك<input id="from" maxlength="30" required></label>
+  <label>رسالتك<textarea id="text" maxlength="400" rows="4" required></textarea></label>
+  <p class="err" id="eAdd" role="alert"></p>
+  <div class="row"><button class="go" id="send">حطها في الخيمة</button><button type="button" class="alt" data-x>إلغاء</button></div></form></dialog>
+
+<dialog id="dGift" aria-labelledby="who"><img id="gImg" alt="" width="180" height="180"><h2 id="who"></h2><p id="msg"></p>
+  <div class="row mid"><button class="go" data-x>إغلاق</button><button class="alt" id="del">احذف الهدية</button></div></dialog>
+
+<dialog id="dAll" aria-labelledby="hAll"><h2 id="hAll">كل الهدايا</h2><div id="list"></div><div class="row"><button class="go" data-x>إغلاق</button></div></dialog>
+
+<dialog id="dHow" aria-labelledby="hHow"><h2 id="hHow">كيف تمشي؟</h2>
+  <ol><li><b>انصب خيمتك</b> واكتب اسمك، ويطلع لك رابط.</li><li><b>أرسله لأهلك وأصحابك</b>، كل واحد يحط لك هدية وداخلها رسالة.</li><li><b>تبقى مقفلة</b> لين مغرب أول يوم رمضان، أو صباح العيد. بعدها تفتحها أنت بس.</li></ol>
+  <p>كل ما زادت الهدايا تتغير الخيمة: تولّع الشبّة، وتجي القطوة، وينوّر النخل، وتكبر الزولية.</p>
+  <div class="row"><button class="go" data-x>فهمت</button></div></dialog>
+
+<dialog id="dKey" aria-labelledby="hKey"><h2 id="hKey">خيمتك جاهزة</h2>
+  <p>هذا الرابط لك أنت بس، وبه تفتح هداياك. احفظه في ملاحظاتك، لأن خيمتك محفوظة على هالجهاز وإذا ضاع ما نقدر نرجّعها.</p>
+  <label>رابط صاحب الخيمة<textarea id="keyUrl" rows="3" readonly></textarea></label>
+  <div class="row"><button class="go" id="copyKey">انسخ رابطي الخاص</button><button class="alt" id="shareNow">أرسل رابط الأصحاب</button><button class="alt" data-x>إغلاق</button></div></dialog>
+
+<dialog id="dSet" aria-labelledby="hSet"><h2 id="hSet">إعدادات الخيمة</h2><form id="fSet">
+  <label>اسم صاحب الخيمة<input id="set-name" maxlength="30" required></label>
+  <fieldset id="shift"><legend id="lShift"></legend><label class="chip"><input type="radio" name="shift" value="-1">قبل بيوم</label><label class="chip"><input type="radio" name="shift" value="0">أم القرى</label><label class="chip"><input type="radio" name="shift" value="1">بعد بيوم</label></fieldset>
+  <p class="err" id="eSet" role="alert"></p>
+  <div class="row"><button class="go">احفظ</button><button type="button" class="alt" id="showKey">رابطي الخاص</button><button type="button" class="alt" data-x>إلغاء</button></div></form></dialog>
+<div id="toast" role="status"></div>
+<script src="/scene.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
